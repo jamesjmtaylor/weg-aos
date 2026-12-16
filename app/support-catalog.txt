@@ -1,0 +1,41 @@
+ee8bb26fac5dbdbbba97d1be67a8df08|Bogdan 2251|Ambulance|A two-door, four-wheel-drive ambulance for patient transport.
+862fd3176e74a16d491ea7deed562917|Caterpillar 120M|Motor grader|A six-wheel motor grader for shaping surfaces and finishing roads.
+457edbfe6ab672821fac3904cee4f420|Caterpillar 130G|Motor grader|A six-wheel grader that levels roadbeds and spreads material with a central blade.
+f4de1177eb1e3b46b4448c4deb2565f9|Caterpillar D5|Bulldozer|A tracked earthmover used to push and grade soil on construction sites.
+4d2cb92ea67bda9e203b2912394d207c|John Deere 850J|Bulldozer|A commercial J-series crawler dozer for moving earth and grading terrain.
+4f258b58f77fb87ff66a5031c84dbe76|Kobelco CKE800|Crawler crane|An 80-ton hydraulic crane with a crawler undercarriage.
+45e43b2e137666a5a814e2ac9588629f|Komatsu PC130-8|Excavator|A medium hydraulic excavator with five working modes that match engine and pump speeds to the job.
+d05127525ee5a5ae7a9e374b1f548aa4|Komatsu PC35MR-3|Excavator|A compact 3.29-ton hydraulic excavator for work in confined spaces.
+4533db8e577e7ae1e23bbad7166d432b|Komatsu PC360LC-11|Excavator|A large hydraulic excavator with a Tier 4 Final certified engine.
+5efbc1308dd6a1990e2f1bc99627bad0|MAN 27.314|Water truck|A six-wheel-drive tanker for transporting drinking water.
+99dd214f796b8d2713e0bafd694517c4|Mercedes-Benz G290|Ambulance|A four-wheel-drive ambulance built on the Mercedes-Benz G-Class platform.
+ec609867cc279522bfc820a9cb6ca6f1|Oshkosh Striker 1500|Airport fire truck|The four-wheel-drive version of the Striker aircraft rescue and firefighting vehicle.
+8d2140ee690163a8fe88b71ea9896325|Oshkosh Striker 3000|Airport fire truck|A six-wheel-drive vehicle for aircraft rescue and firefighting at airports.
+d268c6423474eb7c243fb98fd2bf1e0b|Oshkosh Striker 4500|Airport fire truck|The eight-wheel-drive member of the Striker airport emergency response family.
+94290dc6093b0b728e467b0699e200b9|Pinzgauer 710AMB-S|Ambulance|A four-wheel-drive ambulance with a removable patient shelter that can travel by air.
+7f31579ac8c4a00b5b19abda11c20e05|Pinzgauer 710AMB-Y|Ambulance|A three-door, four-wheel-drive ambulance in the Pinzgauer all-terrain family.
+e54d1ee233ac14970fde9d1d050177c7|Pinzgauer 712AMB-S|Ambulance|A six-wheel-drive ambulance with a removable, air-portable shelter.
+96a990755d5f5d4f780233627f5f73ab|Pinzgauer 712FW|Fire truck|A six-wheel-drive firefighting variant of the Pinzgauer all-terrain utility vehicle.
+d8c8a0c942430798fc60cbfc2d427302|UAZ-452A|Ambulance|An ambulance that carries four stretchers or six seated patients and a medical attendant.
+d3176025fa82e862224cb3a93a49d016|Airbus A320|Jet airliner|The first member of the A320 family flew in February 1987 and entered service with Air France in April 1988.
+b6a21a67a827fd26d3d6729458a78638|Beechcraft 1900D|Regional airliner|A pressurized twin-engine turboprop designed to carry 19 passengers.
+40335f435044b615311616c9df8acc22|Ilyushin IL-62|Jet airliner|A Soviet long-haul passenger aircraft with four engines mounted on the rear fuselage.
+498f6bf318dbd4fd799b05d402715cdc|Ilyushin IL-62M|Jet airliner|An updated IL-62 fitted with four Soloviev D-30KU turbofan engines.
+6fc54303f2c7c1bbf46f83069602c80d|Tupolev Tu-134|Jet airliner|A narrow-body passenger jet with two rear-mounted engines.
+68d9421f4353e4f4b2a9c3e7691d22b2|Tupolev Tu-154|Jet airliner|A three-engine, narrow-body passenger jet designed for medium-distance routes.
+ee2ce38eb0e3c2b7ee8f9bb941b8af7a|Tupolev Tu-154-2|Jet airliner|An update to the Tu-154B-1 with a convertible passenger cabin.
+474f971941ef910a18e7631cbcdeb00d|Tupolev Tu-154B|Jet airliner|A development of the Tu-154 with a strengthened wing.
+30d6fc18b0261c01b771dae438fcfb5e|Tupolev Tu-154M|Jet airliner|An upgraded member of the Tu-154 passenger aircraft family, also produced in a Lux version.
+e802cf8efe36e76f08230d2bfd56b6e7|Tupolev Tu-204|Jet airliner|A twin-engine jet airliner designed for medium-distance passenger services.
+5abba3d04a0a10d705b58ba30a70d764|Xian MA60|Regional airliner|A turboprop airliner produced by the Xi'an Aircraft Industrial Corporation for regional routes.
+2567603382beb4aab21bc57a355d6e94|Yakovlev Yak-42|Jet airliner|A three-engine passenger aircraft with seating for 100 to 120 people.
+1b0dad0dab6d23aed5fd7b38bbccc56b|Arktika class|Icebreaker|Project 22220 is a class of nuclear-powered icebreakers built to open shipping routes through ice.
+9aaec2be2c41aa592c3af1e8f28fc327|Goliat class|Tugboat|A Project 733 sea-going tug used for towing vessels.
+db08a540f32ee6830bb7b09540416376|Goryn class|Salvage tug|A Project 714 ocean rescue tug for assisting ships in distress.
+ecadef2da1e4aa210c4fb7570f261f90|Kremenets class|Rescue tug|A Ukrainian Project 714 vessel used for rescue and towing at sea.
+dfffb505dee6a4e668dd84b6c5c9b4b7|Ob class|Hospital ship|The Project 320 family consists of purpose-built floating hospitals for medical care at sea.
+2ae92a52699434ee6969c78b6ead16bc|Prometey class|Tugboat|A Project 498 tugboat used to help larger ships maneuver.
+230bb3bc0be02099041f2664918bd7a2|Roslavl class|Rescue tug|An ocean rescue tug class that served in the former Soviet fleet.
+ff40a3f9be337d751b6143d85251d6a7|Silva class|Salvage tug|A Project 712 ocean-going vessel for towing and marine salvage.
+7a160208451b4486cb8d0075ad3beeb8|Sudirohusodo class|Hospital ship|An Indonesian hospital ship designed to provide medical services from a floating facility.
+7b5ce669b8df3e136dcb1b97713c0228|Type 920|Hospital ship|Also known as the Anwei class, this large hospital ship was launched in Guangzhou in August 2007.
