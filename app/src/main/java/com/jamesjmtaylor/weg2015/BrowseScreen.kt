@@ -36,9 +36,14 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 
 @Composable
-internal fun BrowseScreen(catalog: Catalog, tab: Tab) {
-    var query by rememberSaveable { mutableStateOf("") }
-    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+internal fun BrowseScreen(
+    catalog: Catalog,
+    tab: Tab,
+    initialQuery: String = "",
+    initialSelected: String? = null
+) {
+    var query by rememberSaveable { mutableStateOf(initialQuery) }
+    var selected by rememberSaveable { mutableStateOf(initialSelected) }
     val grid = rememberLazyGridState()
     val record = catalog.records.find { it.id == selected }
     if (record != null) {

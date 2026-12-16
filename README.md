@@ -22,5 +22,6 @@ packaged data, image decoding, navigation and flashcard flow.
 
 For Compose previews, select the **debug** build variant and open
 `app/src/debug/java/com/jamesjmtaylor/weg2015/ScreenPreviews.kt` in Android Studio's
-**Split** or **Design** view. The previews use sample records and collection icons
-in place of photos.
+**Split** or **Design** view. Browse previews cover each collection, a tablet grid,
+a search match, an empty search, and an open record. The previews use sample
+records and collection icons in place of photos.
