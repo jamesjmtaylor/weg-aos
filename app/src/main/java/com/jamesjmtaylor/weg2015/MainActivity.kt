@@ -100,5 +100,5 @@ internal enum class Tab(val label: Int, val icon: Int) {
     LAND(R.string.land, R.drawable.ic_land),
     AIR(R.string.air, R.drawable.ic_air),
     SEA(R.string.sea, R.drawable.ic_sea),
-    CARDS(R.string.cards, R.drawable.ic_cards)
+    CARDS(R.string.cards, R.drawable.ic_card)
 }
