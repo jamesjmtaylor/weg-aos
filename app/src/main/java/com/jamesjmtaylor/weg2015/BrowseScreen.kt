@@ -4,6 +4,7 @@ import android.graphics.ImageDecoder
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -28,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -108,7 +110,7 @@ internal fun CatalogHeading(version: String, title: String) {
 }
 
 @Composable
-internal fun Detail(item: Equipment, onBack: () -> Unit) {
+internal fun Detail(item: Equipment, initiallyExpanded: Set<Int> = emptySet(), onBack: () -> Unit) {
     val pager = rememberPagerState { item.photoCount }
     val scope = rememberCoroutineScope()
     Column(
@@ -136,19 +138,79 @@ internal fun Detail(item: Equipment, onBack: () -> Unit) {
             }
         }
         Text(item.description)
-        Fact(stringResource(R.string.role), item.role)
-        Fact(stringResource(R.string.origin), item.origin)
-        item.dimensions.forEach { (label, value) -> Fact(label, value) }
+        FactRow(stringResource(R.string.role), item.role)
+        FactRow(stringResource(R.string.origin), item.origin)
+        if (item.introduced.isNotEmpty()) FactRow(stringResource(R.string.introduced), item.introduced)
+        if (item.proliferation.isNotEmpty()) FactRow(stringResource(R.string.proliferation), item.proliferation)
+        SpecSections(item.sections, initiallyExpanded)
         Spacer(Modifier.height(12.dp))
     }
 }
 
 @Composable
-private fun Fact(label: String, value: String) {
+private fun SpecSections(sections: List<SpecSection>, initiallyExpanded: Set<Int>) {
+    var open by rememberSaveable { mutableStateOf(initiallyExpanded.joinToString(",")) }
+    val expanded = open.split(',').mapNotNull { it.toIntOrNull() }.toSet()
+    sections.forEachIndexed { index, section ->
+        val shown = index in expanded
+        Column(Modifier.fillMaxWidth()) {
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) {
+                    open = (if (shown) expanded - index else expanded + index).joinToString(",")
+                },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    section.title,
+                    Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    stringResource(if (shown) R.string.hide_section else R.string.show_section),
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+            if (shown) {
+                section.facts.forEach { FactRow(it.label, it.value) }
+                section.sections.forEach { SpecBlock(it, depth = 1) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SpecBlock(section: SpecSection, depth: Int = 0) {
+    Column(Modifier.padding(start = (depth * 12).dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            section.title,
+            Modifier.padding(top = 8.dp),
+            style = if (depth == 0) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold
+        )
+        section.facts.forEach { FactRow(it.label, it.value) }
+        section.sections.forEach { SpecBlock(it, depth + 1) }
+    }
+}
+
+@Composable
+private fun FactRow(label: String, value: String) {
     HorizontalDivider()
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-        Text(value, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+    if (value.length > 80 || '\n' in value) {
+        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelLarge)
+            Text(value, style = MaterialTheme.typography.bodyMedium)
+        }
+    } else {
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+            Text(value, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        }
     }
 }
 

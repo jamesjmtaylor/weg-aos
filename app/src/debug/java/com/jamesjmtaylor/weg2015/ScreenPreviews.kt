@@ -22,14 +22,24 @@ private val airliner = Equipment(
     description = "The first member of the A320 family entered service with Air France in April 1988.",
     domain = Tab.AIR,
     origin = "France",
-    dimensions = mapOf("Overall Length" to "37.57 m", "Height" to "11.76 m"),
+    introduced = "1988-04-18",
+    proliferation = "France, Germany",
+    sections = listOf(
+        SpecSection("Dimensions", listOf(Fact("Overall Length", "37.57 m"), Fact("Height", "11.76 m"))),
+        SpecSection("Fire Control", listOf(Fact("Flight management", "Yes"), Fact("Autopilot", "Yes"))),
+        SpecSection("Protection", listOf(Fact("Ice detection", "Yes"))),
+        SpecSection(
+            "Communications",
+            listOf(Fact("Radio", "VHF and HF")),
+            listOf(SpecSection("Data link", listOf(Fact("Type", "ACARS"))))
+        )
+    ),
     photoCount = 3
 )
 
 private fun sample(tab: Tab, model: String, role: String, origin: String) = Equipment(
     id = model, model = model, title = "$model $role", role = role,
-    description = "$role from $origin.", domain = tab, origin = origin,
-    dimensions = emptyMap(), photoCount = 1
+    description = "$role from $origin.", domain = tab, origin = origin, photoCount = 1
 )
 
 private val previewCatalog = Catalog(
@@ -114,7 +124,7 @@ private fun SeaPreview() = PreviewScreen { GuideContent(previewCatalog, Tab.SEA)
 
 @ScreenPreview
 @Composable
-private fun EquipmentDetailPreview() = PreviewScreen { Detail(airliner, onBack = {}) }
+private fun EquipmentDetailPreview() = PreviewScreen { Detail(airliner, onBack = {}, initiallyExpanded = setOf(1)) }
 
 @ScreenPreview
 @Composable

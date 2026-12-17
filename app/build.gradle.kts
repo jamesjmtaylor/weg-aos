@@ -52,11 +52,6 @@ abstract class PrepareCatalog : DefaultTask() {
         val metadata = json.parse(root.resolve("metadata.json")) as Map<*, *>
         val version = metadata["version"] as String
         val expectedCount = (metadata["recordCount"] as Number).toInt()
-        val dimensions = setOf(
-            "Length", "Width", "Height", "Overall Length", "Wingspan", "Beam", "Draft",
-            "Cabin Width", "Cabin Length", "Wheelbase", "Ground Clearance", "Operating Weight",
-            "Shipping Length Of Unit", "Shipping Height Of Unit", "Width To Outside Of Tracks"
-        )
         val rootKey = Regex("""^(land|air|sea)-[0-9a-f]{6}$""")
         val imagePath = Regex("""^/(dA|images)/[^\\]+\.avif$""")
         val overrides = editorial.get().asFile.readLines().filter { it.isNotBlank() }.map { line ->
@@ -96,13 +91,7 @@ abstract class PrepareCatalog : DefaultTask() {
             val sectionMaps = sections.filterIsInstance<Map<*, *>>()
             val properties = sectionMaps.flatMap { (it["properties"] as? List<*>).orEmpty() }
                 .filterIsInstance<Map<*, *>>()
-            val facts = sectionMaps
-                .asSequence()
-                .filter { it["name"] == "Dimensions" || it["name"] == "Overall Dimensions" }
-                .flatMap { (it["properties"] as? List<*>).orEmpty() }
-                .filterIsInstance<Map<*, *>>()
-                .filter { it["name"] in dimensions && !(it["value"] as? String).isNullOrBlank() }
-                .associate { it["name"] as String to (it["value"] as String).trim() }
+            val specifications = sectionMaps.mapNotNull { specification(it) }
             val type = properties.firstNotNullOfOrNull { prop ->
                 (prop["value"] as? String)?.trim()?.takeIf { prop["name"] == "Type" && it.isNotEmpty() }
             }
@@ -131,7 +120,9 @@ abstract class PrepareCatalog : DefaultTask() {
                 title = (card["name"] as String).trim(),
                 domain = domains.single(),
                 origin = origin,
-                dimensions = facts,
+                introduced = introducedOn(card["dateOfIntroduction"]),
+                proliferation = countryList(card["proliferation"]),
+                sections = specifications,
                 photoCount = images.size,
                 editorial = editorial != null
             )
@@ -150,6 +141,10 @@ abstract class PrepareCatalog : DefaultTask() {
         val counts = records.groupingBy { it.domain }.eachCount()
         require(counts == mapOf("land" to 2510, "air" to 1225, "sea" to 470)) { "Unexpected domains: $counts" }
         require(records.sumOf { it.photoCount } == 12188)
+        require(records.sumOf { countFacts(it.sections) } > 100_000) { "Specification sections were not exported" }
+        require(records.any { row -> sectionTitles(row.sections).any { it == "Fire Control" } })
+        require(records.any { row -> sectionTitles(row.sections).any { it == "Protection" } })
+        require(records.any { row -> sectionTitles(row.sections).any { it == "Communications" } })
         destination.resolve("catalog.json").writeText(
             JsonOutput.toJson(mapOf(
                 "version" to version,
@@ -157,7 +152,9 @@ abstract class PrepareCatalog : DefaultTask() {
                     mapOf(
                         "id" to row.id, "model" to row.model, "role" to row.role,
                         "description" to row.description, "title" to row.title, "domain" to row.domain,
-                        "origin" to row.origin, "dimensions" to row.dimensions, "photoCount" to row.photoCount
+                        "origin" to row.origin, "introduced" to row.introduced,
+                        "proliferation" to row.proliferation, "sections" to row.sections,
+                        "photoCount" to row.photoCount
                     )
                 }
             )),
@@ -165,6 +162,49 @@ abstract class PrepareCatalog : DefaultTask() {
         )
         logger.lifecycle("Prepared ${records.size} equipment records and ${records.sumOf { it.photoCount }} photos")
     }
+
+    private fun specification(section: Map<*, *>): Map<String, Any>? {
+        val title = (section["name"] as? String)?.trim().orEmpty().ifBlank { "Details" }
+        val facts = (section["properties"] as? List<*>).orEmpty().filterIsInstance<Map<*, *>>().mapNotNull { prop ->
+            val raw = (prop["value"] as? String)?.trim().orEmpty()
+            if (raw.isEmpty()) return@mapNotNull null
+            val units = (prop["units"] as? String)?.trim().orEmpty()
+            val numeric = raw.matches(Regex("""[+-]?\d[\d,.]*(?:\s*-\s*[+-]?\d[\d,.]*)?"""))
+            val value = if (units.isNotEmpty() && numeric && !raw.endsWith(units, ignoreCase = true)) {
+                "$raw $units"
+            } else {
+                raw
+            }
+            mapOf("label" to (prop["name"] as? String)?.trim().orEmpty().ifBlank { "Notes" }, "value" to value)
+        }
+        val children = (section["sections"] as? List<*>).orEmpty().filterIsInstance<Map<*, *>>().mapNotNull { specification(it) }
+        if (facts.isEmpty() && children.isEmpty()) return null
+        return mapOf("title" to title, "facts" to facts, "sections" to children)
+    }
+
+    private fun introducedOn(value: Any?): String {
+        val text = (value as? String)?.trim().orEmpty()
+        return if (text.length >= 10 && text[4] == '-' && text[7] == '-') text.take(10) else ""
+    }
+
+    private fun countryList(value: Any?): String = (value as? List<*>).orEmpty().flatMap { item ->
+        when (item) {
+            is Map<*, *> -> item.values.filterIsInstance<String>()
+            is String -> listOf(item)
+            else -> emptyList()
+        }
+    }.map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString(", ")
+
+    private fun sectionTitles(sections: List<Map<String, Any>>): Sequence<String> = sections.asSequence().flatMap { section ->
+        sequenceOf(section["title"] as String) + sectionTitles(childSections(section))
+    }
+
+    private fun countFacts(sections: List<Map<String, Any>>): Int = sections.sumOf { section ->
+        (section["facts"] as List<*>).size + countFacts(childSections(section))
+    }
+
+    private fun childSections(section: Map<String, Any>): List<Map<String, Any>> =
+        (section["sections"] as? List<*>).orEmpty().filterIsInstance<Map<String, Any>>()
 }
 
 private data class CatalogRow(
@@ -175,7 +215,9 @@ private data class CatalogRow(
     val title: String,
     val domain: String,
     val origin: String,
-    val dimensions: Map<String, String>,
+    val introduced: String,
+    val proliferation: String,
+    val sections: List<Map<String, Any>>,
     val photoCount: Int,
     val editorial: Boolean
 )

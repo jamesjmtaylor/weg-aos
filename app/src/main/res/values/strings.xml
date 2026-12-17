@@ -17,6 +17,10 @@
     <string name="position">%1$d of %2$d</string>
     <string name="role">Role</string>
     <string name="origin">Origin</string>
+    <string name="introduced">Introduced</string>
+    <string name="proliferation">Proliferation</string>
+    <string name="show_section">Show</string>
+    <string name="hide_section">Hide</string>
     <string name="study">Flashcards</string>
     <string name="study_help">Match each photo to its model.</string>
     <string name="categories">Collections</string>

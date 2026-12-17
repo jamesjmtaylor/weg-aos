@@ -8,7 +8,7 @@ class CatalogTest {
         Equipment(
             id = index.toString(), model = "Model $index", title = "Vehicle $index",
             role = "Transport", description = "", domain = if (index < 10) Tab.LAND else Tab.AIR,
-            origin = "France", dimensions = emptyMap(), photoCount = 1
+            origin = "France", photoCount = 1
         )
     }
 
