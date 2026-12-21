@@ -7,8 +7,9 @@
     <string name="edition">OFFLINE  /  %1$s</string>
     <string name="load_error">The offline catalog could not be opened.</string>
     <string name="photo_error">Photo unavailable</string>
-    <string name="search">Search by name, role or origin</string>
+    <string name="search">Search name, role, or origin</string>
     <string name="clear">Clear</string>
+    <string name="close">Close</string>
     <string name="empty_search">No matches in this collection. Try another name, role or country.</string>
     <string name="back_to">Back to %1$s</string>
     <string name="photo">%1$s, photo %2$d</string>
