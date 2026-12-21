@@ -228,3 +228,27 @@ internal fun StudyResults(score: Int, total: Int, onFinish: () -> Unit, onReplay
         TextButton(onClick = onFinish) { Text(stringResource(R.string.setup)) }
     }
 }
+
+@ScreenPreview
+@Composable
+private fun CardQuestionPreview() = PreviewScreen {
+    StudyCard(
+        previewQuestion, index = 2, total = 10, remaining = null, ready = true, guess = null,
+        onReady = {}, onFinish = {}, onGuess = {}, onNext = {}
+    )
+}
+
+@ScreenPreview
+@Composable
+private fun CardFeedbackPreview() = PreviewScreen {
+    StudyCard(
+        previewQuestion, index = 9, total = 10, remaining = 4, ready = true, guess = previewAirliner.id,
+        onReady = {}, onFinish = {}, onGuess = {}, onNext = {}
+    )
+}
+
+@ScreenPreview
+@Composable
+private fun CardResultsPreview() = PreviewScreen {
+    StudyResults(score = 8, total = 10, onFinish = {}, onReplay = {})
+}

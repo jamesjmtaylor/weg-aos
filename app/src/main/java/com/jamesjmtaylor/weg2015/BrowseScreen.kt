@@ -267,3 +267,44 @@ internal fun LocalPhoto(
         }
     }
 }
+
+@ScreenPreview
+@Composable
+private fun BrowseLandPreview() = PreviewScreen { BrowseScreen(previewCatalog, Tab.LAND) }
+
+@ScreenPreview
+@Composable
+private fun BrowseAirPreview() = PreviewScreen { BrowseScreen(previewCatalog, Tab.AIR) }
+
+@ScreenPreview
+@Composable
+private fun BrowseSeaPreview() = PreviewScreen { BrowseScreen(previewCatalog, Tab.SEA) }
+
+@ScreenPreview
+@androidx.compose.ui.tooling.preview.Preview(name = "Tablet", widthDp = 1024, heightDp = 768)
+@Composable
+private fun BrowseLandTabletPreview() = PreviewScreen { BrowseScreen(previewCatalog, Tab.LAND) }
+
+@ScreenPreview
+@Composable
+private fun BrowseSearchPreview() = PreviewScreen {
+    BrowseScreen(previewCatalog, Tab.AIR, initialQuery = "France")
+}
+
+@ScreenPreview
+@Composable
+private fun BrowseEmptyPreview() = PreviewScreen {
+    BrowseScreen(previewCatalog, Tab.LAND, initialQuery = "submarine")
+}
+
+@ScreenPreview
+@Composable
+private fun BrowseDetailPreview() = PreviewScreen {
+    BrowseScreen(previewCatalog, Tab.AIR, initialSelected = previewAirliner.id)
+}
+
+@ScreenPreview
+@Composable
+private fun EquipmentDetailPreview() = PreviewScreen {
+    Detail(previewAirliner, onBack = {}, initiallyExpanded = setOf(1))
+}
