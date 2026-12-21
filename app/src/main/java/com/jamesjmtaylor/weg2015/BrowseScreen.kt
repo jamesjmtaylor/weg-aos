@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.jamesjmtaylor.weg2015.utils.Analytics
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -42,6 +44,19 @@ internal fun BrowseScreen(
 
     val matches = remember(catalog, tab, query) {
         catalog.records.filter { it.domain == tab && it.matches(query) }
+    }
+    val context = LocalContext.current
+    val inspecting = LocalInspectionMode.current
+    LaunchedEffect(query, matches.size) {
+        if (!inspecting && query.isNotBlank()) {
+            delay(500)
+            Analytics.saveUserSearch(context, query, matches.size)
+        }
+    }
+    LaunchedEffect(record?.id) {
+        record?.let {
+            if (!inspecting) Analytics.saveEquipmentView(context, it.model, it.domain.name)
+        }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         OutlinedTextField(

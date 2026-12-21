@@ -4,6 +4,8 @@ import groovy.json.JsonSlurper
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -234,6 +236,8 @@ androidComponents.onVariants { variant ->
 }
 
 dependencies {
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
     @Suppress("AvoidDuplicateDependencies")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

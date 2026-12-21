@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Worldwide Equipment Guide</string>
+    <string name="app_name">WEG</string>
     <string name="land">Land</string>
     <string name="air">Air</string>
     <string name="sea">Sea</string>
