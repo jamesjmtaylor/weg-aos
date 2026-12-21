@@ -145,6 +145,10 @@ class EquipmentRepository {
         }
 
         private fun assignTypeToEquipment(fetchedCombinedList: CombinedList) {
+            gun = fetchedCombinedList.guns
+            land = fetchedCombinedList.land
+            sea = fetchedCombinedList.sea
+            air = fetchedCombinedList.air
             fetchedCombinedList.guns.map { it.type = EquipmentType.GUN }
             fetchedCombinedList.land.map { it.type = EquipmentType.LAND }
             fetchedCombinedList.sea.map { it.type = EquipmentType.SEA }
@@ -219,5 +223,4 @@ private fun postAll(gun: List<Gun>?,
     val sorted = nonDisplayableFilteredOut.sortedBy { it.name }
     mutable.postValue(sorted)
 }
-
 

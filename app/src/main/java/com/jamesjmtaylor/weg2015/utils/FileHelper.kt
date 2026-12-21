@@ -45,7 +45,7 @@ fun openFile(imageName: String?): File? {
     Timber.d("Retrieving file ${imageName ?: ""}")
     try {
         val directory = context.filesDir
-        val file = File(directory, imageName?.removePathSeperators())
+        val file = File(directory, imageName?.removePathSeperators() ?: "")
         Timber.d("Retrieved file ${imageName?.removePathSeperators()}")
         return file
     } catch (e: Exception) {

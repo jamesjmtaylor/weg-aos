@@ -1,8 +1,10 @@
 package com.jamesjmtaylor.weg2015
 
 import androidx.lifecycle.LiveData
+import android.os.Looper
 import okhttp3.*
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import org.robolectric.Shadows
 import java.io.InputStream
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -23,8 +25,14 @@ val <T> LiveData<T>.blockingValue: T?
             value = it
             latch.countDown()
         }
-        if (latch.await(20, TimeUnit.SECONDS)) return value
-        else throw Exception("LiveData value was not set within 2 seconds")
+        val end = System.nanoTime() + TimeUnit.SECONDS.toNanos(20)
+        while (!latch.await(100, TimeUnit.MILLISECONDS)) {
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            if (System.nanoTime() >= end) {
+                throw Exception("LiveData value was not set within 20 seconds")
+            }
+        }
+        return value
     }
 
 fun getJsonFromInputStream(input: InputStream?): String {

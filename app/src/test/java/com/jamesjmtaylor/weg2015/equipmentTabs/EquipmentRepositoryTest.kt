@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowApplication
 
 @RunWith(RobolectricTestRunner::class)
-@Config(packageName = "com.jamesjmtaylor.weg2015")
+@Config(packageName = "com.jamesjmtaylor.weg2015", sdk = [33])
 class EquipmentRepositoryTest {
     private var app: App? = null
 
@@ -33,8 +33,9 @@ class EquipmentRepositoryTest {
         val json = getJsonFromInputStream(inputStream)
         setOfflineWebMock(json, app!!)//Crash immediately on null, this is a test after all...
         val gunLiveData = EquipmentRepository().getGun()
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
 
-        val actual = gunLiveData.value
+        val actual = gunLiveData.blockingValue
         val expected = "2B14; 82mm"
         assertEquals(expected, actual?.firstOrNull()?.name ?: NO_DATA)
     }
