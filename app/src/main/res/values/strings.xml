@@ -25,7 +25,7 @@
     <string name="study">Flashcards</string>
     <string name="study_help">Match each photo to its model.</string>
     <string name="categories">Collections</string>
-    <string name="count">Cards: %1$d of %2$d</string>
+    <string name="count">%1$d questions from %2$d possible items.</string>
     <string name="difficulty">Difficulty</string>
     <string name="easy">Easy</string>
     <string name="medium">Medium</string>

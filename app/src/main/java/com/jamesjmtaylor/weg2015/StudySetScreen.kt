@@ -129,6 +129,7 @@ internal fun StudyCard(
                 else -> R.string.incorrect
             }
             Text(stringResource(feedback, question.answer.model), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.weight(1f))
             Button(onClick = onNext, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(if (index + 1 == total) R.string.results else R.string.next))
             }

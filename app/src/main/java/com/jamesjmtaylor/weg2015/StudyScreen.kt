@@ -20,13 +20,18 @@ import kotlin.random.Random
 
 internal enum class Difficulty(val label: Int, val choices: Int, val seconds: Int) {
     EASY(R.string.easy, 3, 0),
-    MEDIUM(R.string.medium, 6, 10),
-    HARD(R.string.hard, 9, 5)
+    MEDIUM(R.string.medium, 4, 10),
+    HARD(R.string.hard, 5, 5)
 }
 
 internal data class Question(val answer: Equipment, val choices: List<Equipment>)
 
-internal fun questions(pool: List<Equipment>, count: Int, difficulty: Difficulty, seed: Int): List<Question> {
+internal fun questions(
+    pool: List<Equipment>,
+    count: Int,
+    difficulty: Difficulty,
+    seed: Int
+): List<Question> {
     val random = Random(seed)
     val byDomain = pool.groupBy { it.domain }
     return pool.shuffled(random).take(count).map { answer ->
@@ -37,10 +42,13 @@ internal fun questions(pool: List<Equipment>, count: Int, difficulty: Difficulty
 }
 
 @Composable
-internal fun StudyScreen(catalog: Catalog) {
+internal fun StudyScreen(
+    catalog: Catalog,
+    selectedDomains: List<String> = catalog.records.map { it.domain }.distinct().map { it.name }
+) {
     val domains = remember(catalog) { catalog.records.map { it.domain }.distinct() }
-    var selected by rememberSaveable { mutableStateOf(domains.map { it.name }) }
-    var count by rememberSaveable { mutableIntStateOf(10) }
+    var selected by rememberSaveable { mutableStateOf(selectedDomains) }
+    var qCount by rememberSaveable { mutableIntStateOf(10) }
     var difficulty by rememberSaveable { mutableStateOf(Difficulty.EASY) }
     var seed by rememberSaveable { mutableStateOf<Int?>(null) }
     val pool = remember(catalog, selected) { catalog.records.filter { it.domain.name in selected } }
@@ -48,7 +56,7 @@ internal fun StudyScreen(catalog: Catalog) {
     if (session != null) {
         BackHandler { seed = null }
         key(session) {
-            val deck = remember { questions(pool, count, difficulty, session) }
+            val deck = remember { questions(pool, qCount, difficulty, session) }
             StudySetScreen(
                 deck = deck,
                 difficulty = difficulty,
@@ -60,7 +68,10 @@ internal fun StudyScreen(catalog: Catalog) {
     }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(stringResource(R.string.study_help))
@@ -69,9 +80,11 @@ internal fun StudyScreen(catalog: Catalog) {
             domains.forEach { tab ->
                 val checked = tab.name in selected
                 Row(
-                    Modifier.heightIn(min = 48.dp).toggleable(checked, role = Role.Checkbox) {
-                        selected = if (it) selected + tab.name else selected - tab.name
-                    },
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .toggleable(checked, role = Role.Checkbox) {
+                            selected = if (it) selected + tab.name else selected - tab.name
+                        },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(checked, onCheckedChange = null)
@@ -79,28 +92,45 @@ internal fun StudyScreen(catalog: Catalog) {
                 }
             }
         }
-        Text(stringResource(R.string.count, count.coerceAtMost(pool.size), pool.size),
-            style = MaterialTheme.typography.titleMedium)
-        Slider(
-            value = count.coerceAtMost(50).toFloat(),
-            onValueChange = { count = it.roundToInt() },
-            enabled = pool.size > 1,
-            valueRange = 1f..pool.size.coerceAtLeast(2).toFloat(),
-            steps = 0
+        val maxCountPossible = pool.size.coerceAtLeast(2).coerceAtMost(50)
+        Text(
+            stringResource(
+                id = R.string.count,
+                formatArgs = arrayOf(qCount.coerceAtMost(pool.size), pool.size)
+            ),
+            style = MaterialTheme.typography.titleMedium
+        )
+        if (maxCountPossible <= 5) Text(
+            stringResource(R.string.no_set),
+            color = MaterialTheme.colorScheme.error
+        )
+        else Slider(
+            value = qCount.coerceAtMost(pool.size).toFloat(),
+            onValueChange = { qCount = it.roundToInt() },
+            enabled = pool.size > 5,
+            valueRange = 5f..maxCountPossible.toFloat(),
+            steps = 8
         )
         Text(stringResource(R.string.difficulty), style = MaterialTheme.typography.titleMedium)
         Column(Modifier.selectableGroup()) {
             Difficulty.entries.forEach { level ->
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(
-                        selected = level == difficulty,
-                        role = Role.RadioButton,
-                        onClick = { difficulty = level }
-                    ),
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .selectable(
+                            selected = level == difficulty,
+                            role = Role.RadioButton,
+                            onClick = { difficulty = level }
+                        ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(level == difficulty, onClick = null)
-                    Text(stringResource(level.label), Modifier.padding(start = 10.dp).weight(1f))
+                    Text(
+                        stringResource(level.label), Modifier
+                            .padding(start = 10.dp)
+                            .weight(1f)
+                    )
                     Text(
                         if (level.seconds == 0) stringResource(R.string.untimed, level.choices)
                         else stringResource(R.string.timed, level.choices, level.seconds),
@@ -109,10 +139,12 @@ internal fun StudyScreen(catalog: Catalog) {
                 }
             }
         }
-        if (pool.isEmpty()) Text(stringResource(R.string.no_set), color = MaterialTheme.colorScheme.error)
+        Spacer(Modifier.weight(1f))
         Button(
             onClick = { seed = Random.nextInt() },
-            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
             enabled = pool.isNotEmpty()
         ) { Text(stringResource(R.string.start)) }
     }
@@ -121,3 +153,7 @@ internal fun StudyScreen(catalog: Catalog) {
 @ScreenPreview
 @Composable
 private fun StudySetupPreview() = PreviewScreen { StudyScreen(previewCatalog) }
+
+@ScreenPreview
+@Composable
+private fun StudySetupEmptyPreview() = PreviewScreen { StudyScreen(previewCatalog, emptyList()) }
