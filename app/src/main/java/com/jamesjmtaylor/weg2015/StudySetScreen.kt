@@ -71,6 +71,7 @@ private fun StudyRound(
     var score by rememberSaveable { mutableIntStateOf(0) }
     if (index == deck.size) {
         StudyResults(score, deck.size, onFinish, onReplay, modifier)
+        ReviewPrompt(score, deck.size, onFinish)
         return
     }
     key(index) {

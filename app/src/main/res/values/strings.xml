@@ -46,4 +46,9 @@
     <string name="score">Correct: %1$d of %2$d</string>
     <string name="again">Study again</string>
     <string name="setup">Change settings</string>
+    <string name="review_title">Congratulations!</string>
+    <string name="review_message">You got %1$d%% correct. Would you please rate the app? This will be the only time that you\'re prompted to leave a rating on Google Play.</string>
+    <string name="review_open">Open rating page</string>
+    <string name="review_decline">No thanks</string>
+    <string name="review_open_error">The rating page could not be opened.</string>
 </resources>
