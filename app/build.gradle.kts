@@ -18,7 +18,7 @@ android {
         applicationId = "com.jamesjmtaylor.weg2015"
         minSdk = 33
         targetSdk = 37
-        versionCode = 22
+        versionCode = 23
         versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
