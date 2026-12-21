@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.jamesjmtaylor.weg2015.ui.theme.WorldwideEquipmentGuideTheme
+import com.jamesjmtaylor.weg2015.utils.Analytics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONException
@@ -77,6 +79,10 @@ fun WorldwideEquipmentGuideApp() {
 @Composable
 internal fun GuideContent(catalog: Catalog, initialTab: Tab = Tab.LAND) {
     var current by rememberSaveable { mutableStateOf(initialTab) }
+    val context = LocalContext.current
+    LaunchedEffect(current) {
+        Analytics.saveTabView(context, current.name)
+    }
     val screens = rememberSaveableStateHolder()
     NavigationSuiteScaffold(
         navigationSuiteItems = {

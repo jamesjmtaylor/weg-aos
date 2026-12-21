@@ -8,6 +8,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -15,6 +17,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.jamesjmtaylor.weg2015.utils.Analytics
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -70,6 +73,14 @@ private fun StudyRound(
     var index by rememberSaveable { mutableIntStateOf(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     if (index == deck.size) {
+        val context = LocalContext.current
+        val inspecting = LocalInspectionMode.current
+        LaunchedEffect(Unit) {
+            if (!inspecting) {
+                val categories = deck.map { it.answer.domain.name }.distinct().joinToString()
+                Analytics.saveQuizResults(context, categories, score, level.seconds)
+            }
+        }
         StudyResults(score, deck.size, onFinish, onReplay, modifier)
         ReviewPrompt(score, deck.size, onFinish)
         return
