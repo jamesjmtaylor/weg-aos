@@ -35,19 +35,22 @@ To build the debug app, run it, and capture genuine app screens on phone, tablet
 foldable emulators:
 
 ```sh
-python3 scripts/play_store_assets.py capture --foldable-avd YOUR_FOLDABLE_AVD_ID
+python3 scripts/play_store_assets.py capture
 ```
 
-The script creates the `medium_phone` and `medium_tablet` AVDs when the installed
-Android CLI supports those profiles. Create a foldable AVD in Android Studio Device
-Manager if needed, then pass its AVD ID with `--foldable-avd`. It captures the Land,
-Air, Cards setup and active study screens, then generates a 512x512 icon, 1024x500
-feature graphic and optimized JPEG screenshots under `build/play-store-assets/en-US/`.
-Phone and tablet screenshots are in `phoneScreenshots/` and `tenInchScreenshots/`;
-foldable captures are kept separately in `foldableScreenshots/`. This script only
-generates assets; upload and publishing are separate steps.
+The script creates the `medium_phone`, `medium_tablet`, and `fold` AVDs when the installed
+Android CLI supports those profiles. It captures the Land, Air, Cards setup and active
+study screens on phones and tablets. On foldables it captures the Land screen unfolded
+at 1:1 and 4:3, then folded on the outer display in portrait at 10:16. It generates a
+512x512 icon, 1024x500 feature graphic and optimized JPEG screenshots under
+`build/play-store-assets/en-US/`. Phone and tablet screenshots are in
+`phoneScreenshots/` and `tenInchScreenshots/`; the three foldable screenshots are named
+`f01.jpg` through `f03.jpg` in `foldableScreenshots/`. Upload and publishing are separate.
 
 To process screenshots you have already captured, use `generate` with
 `--phone-screenshots-dir`, `--tablet-screenshots-dir` and/or
-`--foldable-screenshots-dir`. Each supplied directory must contain 2-8 real app
-screenshots.
+`--foldable-screenshots-dir`. Phone and tablet directories must contain 2-8 real app
+screenshots. The foldable directory must contain exactly three: an unfolded 1:1
+screen, an unfolded 4:3 screen, and the outer folded screen in portrait at 10:16.
+Each foldable source must be 960-3,840 px on both sides; generated JPEGs are
+optimized to stay within 8 MB and named `f01.jpg` through `f03.jpg`.
