@@ -27,3 +27,27 @@ For Compose previews, select the **debug** build variant and open
 **Split** or **Design** view. Browse previews cover each collection, a tablet grid,
 a search match, an empty search, and an open record. The previews use sample
 records and collection icons in place of photos.
+
+## Google Play listing images
+
+Install Pillow with `python3 -m pip install -r scripts/requirements-play-store.txt`.
+To build the debug app, run it, and capture genuine app screens on phone, tablet and
+foldable emulators:
+
+```sh
+python3 scripts/play_store_assets.py capture --foldable-avd YOUR_FOLDABLE_AVD_ID
+```
+
+The script creates the `medium_phone` and `medium_tablet` AVDs when the installed
+Android CLI supports those profiles. Create a foldable AVD in Android Studio Device
+Manager if needed, then pass its AVD ID with `--foldable-avd`. It captures the Land,
+Air, Cards setup and active study screens, then generates a 512x512 icon, 1024x500
+feature graphic and optimized JPEG screenshots under `build/play-store-assets/en-US/`.
+Phone and tablet screenshots are in `phoneScreenshots/` and `tenInchScreenshots/`;
+foldable captures are kept separately in `foldableScreenshots/`. This script only
+generates assets; upload and publishing are separate steps.
+
+To process screenshots you have already captured, use `generate` with
+`--phone-screenshots-dir`, `--tablet-screenshots-dir` and/or
+`--foldable-screenshots-dir`. Each supplied directory must contain 2-8 real app
+screenshots.

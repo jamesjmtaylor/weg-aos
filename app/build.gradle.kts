@@ -18,8 +18,8 @@ android {
         applicationId = "com.jamesjmtaylor.weg2015"
         minSdk = 33
         targetSdk = 37
-        versionCode = 23
-        versionName = "2.0"
+        versionCode = 24
+        versionName = "2.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -28,7 +28,7 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                packageScope = setOf("androidx.**", "kotlinx.**")
             }
         }
     }
